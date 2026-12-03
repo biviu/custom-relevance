@@ -26,6 +26,6 @@ pnpm test
 
 ## Deploy
 
-Railway builds the Dockerfile; biviu.com forwards `/maps` to it. Step-by-step setup, including the domain: [docs/domain-setup.md](docs/domain-setup.md).
+Railway builds the Dockerfile; biviu.com's worker forwards `/maps` and `/maps/*` to it. Set `MAPS_DATA_DIR` to a mounted volume so scored maps survive redeploys.
 
 Scores come from Jev via [TypeSafe](https://typesafe.ai)'s System One API.
