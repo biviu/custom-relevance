@@ -11,6 +11,7 @@ import {
 } from "@/lib/limits";
 import { partitionCells, withScore } from "@/lib/score-cache";
 import { compositeScore, rankRows } from "@/lib/scoring";
+import { apiPath } from "@/lib/site";
 import type {
   CellState,
   Factor,
@@ -163,7 +164,7 @@ export function useRanking() {
       };
 
       try {
-        const res = await fetch("/api/score", {
+        const res = await fetch(apiPath("/api/score"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),

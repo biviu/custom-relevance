@@ -2,22 +2,32 @@
 
 import { CircleHelp } from "lucide-react";
 import { useOnboarding } from "@/components/onboarding-provider";
+import { BUTTON } from "@/components/ui";
+import { cn } from "@/lib/utils";
 
+/** Opens the How it works dialog: an icon on phones, a quiet text button from 640px. */
 export function HowItWorksButton() {
   const { isOpen, openOnboarding } = useOnboarding();
+  const dialogProps = {
+    type: "button",
+    onClick: openOnboarding,
+    "aria-haspopup": "dialog",
+    "aria-controls": "onboarding-dialog",
+    "aria-expanded": isOpen,
+  } as const;
 
   return (
-    <button
-      type="button"
-      onClick={openOnboarding}
-      aria-label="How it works"
-      aria-haspopup="dialog"
-      aria-controls="onboarding-dialog"
-      aria-expanded={isOpen}
-      className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-hairline bg-panel text-[13.5px] font-medium text-main transition-colors hover:border-[#d8d2c7] hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:h-[34px] sm:w-auto sm:px-3"
-    >
-      <CircleHelp className="size-4" aria-hidden />
-      <span className="hidden sm:inline">How it works</span>
-    </button>
+    <>
+      <button
+        {...dialogProps}
+        aria-label="How it works"
+        className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-[4px] border border-line text-ink sm:hidden"
+      >
+        <CircleHelp className="size-5" strokeWidth={1.5} aria-hidden />
+      </button>
+      <button {...dialogProps} className={cn(BUTTON.quiet, "hidden h-9 sm:inline-flex")}>
+        How it works
+      </button>
+    </>
   );
 }

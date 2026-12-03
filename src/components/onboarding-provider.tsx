@@ -14,11 +14,9 @@ import { usePathname } from "next/navigation";
 
 export type OnboardingVariant = "ranking" | "map";
 
-// The ranking key predates the map page; keeping it means returning visitors
-// who already closed the ranking dialog don't see it again.
 const DISMISSED_STORAGE_KEYS: Record<OnboardingVariant, string> = {
-  ranking: "custom-relevance:onboarding-dismissed:v1",
-  map: "custom-relevance:map-onboarding-dismissed:v1",
+  map: "biviu-maps:map-onboarding-dismissed:v1",
+  ranking: "biviu-maps:ranking-onboarding-dismissed:v1",
 };
 
 interface OnboardingContextValue {
@@ -32,8 +30,9 @@ const OnboardingContext = createContext<OnboardingContextValue | null>(null);
 
 export function OnboardingProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  // The map is the home page (/maps); the ranking lives at /maps/ranking.
   const variant: OnboardingVariant =
-    pathname === "/map" || pathname.startsWith("/map/") ? "map" : "ranking";
+    pathname === "/ranking" || pathname.startsWith("/ranking/") ? "ranking" : "map";
   // Start closed for both the server render and hydration. The effect opens the
   // dialog for new visitors only after their saved preference has been read.
   const [isOpen, setIsOpen] = useState(false);

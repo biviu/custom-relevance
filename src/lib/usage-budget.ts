@@ -98,7 +98,7 @@ export function createUsageBudget(config: UsageBudgetConfig): UsageBudget {
       if (spentUsd >= config.dailyBudgetUsd) {
         throw new QuotaExceededError(
           "global",
-          "This demo's daily Jev budget is used up. Try again tomorrow.",
+          "Today's free scoring budget is used up. Try again tomorrow.",
         );
       }
       const counter = kind === "map" ? mapCallsByIp : callsByIp;
@@ -150,7 +150,8 @@ function positiveNumberFromEnv(name: string, fallback: number): number {
  * The deployment's budget. $1/day is ~24M input tokens, orders of magnitude
  * above what a day of genuine use costs; 300 calls is 300 items scored, far
  * more than the 20-row grid needs even with heavy editing. 30 maps is ~360k
- * tokens (~$0.015) per IP, and repeat factors are cached in the browser.
+ * tokens (~$0.015) per IP, and a factor already scored is served from the
+ * map store for free.
  */
 export const usageBudget = createUsageBudget({
   dailyBudgetUsd: positiveNumberFromEnv("JEV_DAILY_BUDGET_USD", 1),
@@ -158,8 +159,14 @@ export const usageBudget = createUsageBudget({
   ipDailyMapCalls: positiveNumberFromEnv("JEV_IP_DAILY_MAP_CALLS", 30),
 });
 
-/** First hop of `x-forwarded-for` (what Railway's proxy sets), else a shared bucket. */
+/**
+ * The visitor's address: `x-visitor-ip`, which the biviu.com worker sets from
+ * Cloudflare's `cf-connecting-ip`, else the first hop of `x-forwarded-for`
+ * (direct hits on the Railway domain), else a shared bucket.
+ */
 export function clientIp(request: Request): string {
+  const visitor = request.headers.get("x-visitor-ip")?.trim();
+  if (visitor) return visitor;
   const forwarded = request.headers.get("x-forwarded-for");
   const first = forwarded?.split(",")[0]?.trim();
   return first || "unknown";

@@ -1,20 +1,31 @@
 <p align="center">
-  <img src="public/foglight.svg" alt="Foglight" width="72" />
+  <img src="public/biviu.svg" alt="Biviu" width="96" />
 </p>
 
-# Custom Relevance
+# Biviu Maps
 
-A ranking playground. Type a list of things and a few plain-language factors, and Jev scores every pair live into a weighted ranking.
+A free tool at [biviu.com/maps](https://biviu.com/maps). Type a factor, such as "quality of street food", and every country gets a score, colored from red to green. Share the map to X or LinkedIn, or copy its link or image.
 
-[jev.foglight.co](https://jev.foglight.co)
+A second tool, [biviu.com/maps/ranking](https://biviu.com/maps/ranking), ranks a list (cities, dishes, websites…) on factors and weights you choose.
 
-## World map
+## How it works
 
-[jev.foglight.co/map](https://jev.foglight.co/map) colors every country from red to green by any factor you type, such as "quality of street food".
+- One request scores all 176 countries, with one 5-level rubric question per country (about 12k input tokens).
+- Colors are relative: red is the lowest-scoring country, green the highest.
+- One page: a map's link is `biviu.com/maps?factor=…`. Scored maps are stored on the server (memory, plus one JSON file per map in `MAPS_DATA_DIR`), so a shared link opens instantly, costs nothing, and its share card (`/maps/api/map/image?factor=…`) shows the map.
+- Spend is capped per day (`JEV_DAILY_BUDGET_USD`) and per visitor (`JEV_IP_DAILY_MAP_CALLS`, `JEV_IP_DAILY_CALLS`). Stored maps don't count.
 
-- One Jev request scores all 176 countries, with one 5-level rubric question per country (about 12k input tokens).
-- Colors are relative to the results, so red is the lowest-scoring country and green the highest.
-- The factor lives in the URL (`/map?factor=…`), so maps can be shared. Each browser caches its 20 most recent maps, so repeat factors don't call Jev again.
-- Map scores share the daily dollar budget (`JEV_DAILY_BUDGET_USD`) and have their own per-IP limit (`JEV_IP_DAILY_MAP_CALLS`, default 30).
+## Run it
 
-Scores come from Jev via [TypeSafe](https://typesafe.ai)’s System One API.
+```sh
+pnpm install
+cp .env.example .env.local   # add TYPESAFE_API_KEY
+pnpm dev                     # http://localhost:3000/maps
+pnpm test
+```
+
+## Deploy
+
+Railway builds the Dockerfile; biviu.com forwards `/maps` to it. Step-by-step setup, including the domain: [docs/domain-setup.md](docs/domain-setup.md).
+
+Scores come from Jev via [TypeSafe](https://typesafe.ai)'s System One API.

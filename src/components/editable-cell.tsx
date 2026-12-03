@@ -59,7 +59,7 @@ export function EditableCell({
       placeholder={placeholder}
       maxLength={maxLength}
       autoFocus={autoFocus}
-      className={cn("min-w-0 bg-transparent text-main outline-none placeholder:text-dim", className)}
+      className={cn("min-w-0 bg-transparent text-ink outline-none placeholder:text-muted/80", className)}
     />
   );
 }

@@ -41,7 +41,7 @@ export function CollectionSwitcher({
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="inline-flex h-10 w-full cursor-pointer items-center justify-between gap-[7px] rounded-lg border border-hairline bg-panel px-3 text-[14px] font-semibold text-main transition-colors hover:border-[#d8d2c7] hover:bg-soft sm:h-[34px] sm:w-auto sm:justify-start"
+        className="inline-flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-[4px] border border-line bg-white px-3.5 text-[0.9375rem] font-medium text-ink transition-colors hover:border-ink/40 hover:bg-ink/[0.03] sm:w-auto sm:justify-start"
       >
         <span>{current.label}</span>
         <ChevronDown className="size-3 stroke-[2]" />
@@ -50,7 +50,7 @@ export function CollectionSwitcher({
       {open && (
         <div
           role="listbox"
-          className="absolute top-[calc(100%+6px)] right-0 left-0 z-[100] flex flex-col gap-px rounded-lg border border-hairline bg-panel p-1 shadow-[0_8px_24px_rgba(0,0,0,0.08)] sm:right-auto sm:w-[190px]"
+          className="absolute top-[calc(100%+6px)] right-0 left-0 z-[100] flex flex-col gap-px rounded-[4px] border border-line bg-white p-1 shadow-[0_1px_2px_rgba(0,0,0,0.08),0_18px_40px_-18px_rgba(0,0,0,0.32)] sm:right-auto sm:w-[190px]"
         >
           {collections.map((c) => {
             const selected = c.id === current.id;
@@ -65,10 +65,10 @@ export function CollectionSwitcher({
                   setOpen(false);
                 }}
                 className={cn(
-                  "flex min-h-10 cursor-pointer items-center justify-between rounded-md px-2.5 text-left text-[13.5px] font-medium transition-colors sm:min-h-[34px]",
+                  "flex min-h-10 cursor-pointer items-center justify-between rounded-[4px] px-2.5 text-left text-[0.875rem] font-medium transition-colors sm:min-h-9",
                   selected
-                    ? "bg-accent/8 font-semibold text-accent"
-                    : "text-[#44403c] hover:bg-soft hover:text-main",
+                    ? "bg-accent/8 text-accent"
+                    : "text-ink hover:bg-ink/[0.03] hover:text-ink",
                 )}
               >
                 <span>{c.label}</span>

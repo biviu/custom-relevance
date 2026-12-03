@@ -34,7 +34,7 @@ export function RankingTable({
   const full = rows.length >= maxItems;
 
   return (
-    <main className="bg-page px-4 pt-5 pb-[max(4rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-6">
+    <div className="mx-auto w-[calc(100%-48px)] max-w-[1280px] pb-[max(4rem,env(safe-area-inset-bottom))] sm:w-[calc(100%-96px)] lg:w-[calc(100%-160px)]">
       <div className="md:hidden">
         <MobileRankingCards
           rows={rows}
@@ -60,7 +60,7 @@ export function RankingTable({
           onRetry={onRetry}
         />
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -88,9 +88,9 @@ function DesktopRankingTable({
   const template = gridTemplate(factors.length);
 
   return (
-    <div className="min-w-[960px] overflow-hidden rounded-[10px] border border-hairline bg-panel">
+    <div className="min-w-[960px] overflow-hidden rounded-md border border-line bg-white">
         <div
-          className="grid h-[34px] items-center border-b border-hairline text-[13px] font-medium text-muted select-none"
+          className="grid h-10 items-center border-b border-line text-[0.8125rem] text-muted select-none"
           style={{ gridTemplateColumns: template }}
         >
           <span className="text-center">#</span>
@@ -109,7 +109,7 @@ function DesktopRankingTable({
             key={row.name}
             layout
             transition={{ type: "spring", stiffness: 350, damping: 32 }}
-            className="group grid h-[60px] items-center border-b border-hairline transition-colors hover:bg-soft"
+            className="group grid h-[60px] items-center border-b border-line transition-colors hover:bg-ink/[0.03]"
             style={{ gridTemplateColumns: template }}
           >
             <div className="flex justify-center">
@@ -120,7 +120,7 @@ function DesktopRankingTable({
               )}
             </div>
 
-            <div className="truncate pl-3 font-display text-[17px] leading-tight font-semibold text-main">
+            <div className="truncate pl-3 text-[17px] leading-tight font-medium text-accent">
               {row.name}
             </div>
 
@@ -137,7 +137,7 @@ function DesktopRankingTable({
                 type="button"
                 onClick={() => onRemoveItem(row.name)}
                 aria-label={`Remove ${row.name}`}
-                className="invisible flex size-7 items-center justify-center rounded-md text-dim transition-colors group-focus-within:visible group-hover:visible hover:bg-red-100 hover:text-red-500 focus:visible"
+                className="invisible flex size-7 items-center justify-center rounded-md text-muted transition-colors group-focus-within:visible group-hover:visible hover:bg-red-100 hover:text-red-500 focus:visible"
               >
                 <X className="size-4" />
               </button>
@@ -146,7 +146,7 @@ function DesktopRankingTable({
         ))}
 
         <div
-          className="grid h-[60px] items-center bg-soft/50"
+          className="grid h-[60px] items-center bg-page"
           style={{ gridTemplateColumns: template }}
         >
           <span className="text-center text-base text-accent">{full ? "" : "+"}</span>
@@ -162,9 +162,9 @@ function DesktopRankingTable({
                   placeholder={`Add a ${noun}…`}
                   maxLength={MAX_ITEM_NAME_LENGTH}
                   onCommit={onAddItem}
-                  className="h-9 w-[220px] shrink-0 rounded-md border-2 border-dashed border-accent/50 bg-panel px-3 text-[13px] font-medium transition-colors placeholder:text-accent hover:border-accent hover:bg-accent/5 focus:border-accent focus:bg-white"
+                  className="h-9 w-[220px] shrink-0 rounded-md border-2 border-dashed border-accent/50 bg-white px-3 text-[13px] font-medium transition-colors placeholder:text-accent hover:border-accent hover:bg-accent/5 focus:border-accent focus:bg-white"
                 />
-                <span className="text-xs text-dim tabular-nums">
+                <span className="text-xs text-muted tabular-nums">
                   {rows.length}/{maxItems}
                 </span>
               </>
@@ -193,7 +193,7 @@ function MobileRankingCards({
           key={row.name}
           layout
           transition={{ type: "spring", stiffness: 350, damping: 32 }}
-          className="overflow-hidden rounded-[10px] border border-hairline bg-panel"
+          className="overflow-hidden rounded-md border border-line bg-white"
         >
           <div className="flex min-h-[72px] items-center gap-2.5 px-3">
             <div className="flex w-9 shrink-0 justify-center">
@@ -204,7 +204,7 @@ function MobileRankingCards({
               )}
             </div>
 
-            <div className="min-w-0 flex-1 font-display text-[17px] leading-tight font-semibold text-main">
+            <div className="min-w-0 flex-1 text-[17px] leading-tight font-medium text-accent">
               {row.name}
             </div>
 
@@ -214,7 +214,7 @@ function MobileRankingCards({
               type="button"
               onClick={() => onRemoveItem(row.name)}
               aria-label={`Remove ${row.name}`}
-              className="flex size-10 shrink-0 items-center justify-center rounded-md text-dim transition-colors hover:bg-red-100 hover:text-red-500"
+              className="flex size-10 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-red-100 hover:text-red-500"
             >
               <X className="size-4" />
             </button>
@@ -225,7 +225,7 @@ function MobileRankingCards({
               {factors.map((factor) => (
                 <div
                   key={factor.id}
-                  className="flex min-h-[54px] items-center gap-3 border-t border-hairline px-3.5 py-2"
+                  className="flex min-h-[54px] items-center gap-3 border-t border-line px-3.5 py-2"
                 >
                   <span className="min-w-0 flex-1 text-[13px] leading-snug font-medium text-muted">
                     {factor.text}
@@ -240,7 +240,7 @@ function MobileRankingCards({
         </motion.article>
       ))}
 
-      <div className="rounded-[10px] border-2 border-dashed border-accent/50 bg-panel p-3 transition-colors hover:border-accent hover:bg-accent/5 focus-within:border-accent focus-within:bg-accent/5">
+      <div className="rounded-md border-2 border-dashed border-accent/50 bg-white p-3 transition-colors hover:border-accent hover:bg-accent/5 focus-within:border-accent focus-within:bg-accent/5">
         {full ? (
           <p className="px-1 py-2 text-[13px] text-muted">
             Limit of {maxItems} — remove a {noun} to add another.
@@ -257,7 +257,7 @@ function MobileRankingCards({
               onCommit={onAddItem}
               className="h-11 min-w-0 flex-1 rounded-md px-3 text-base font-medium transition-colors placeholder:text-accent focus:bg-white"
             />
-            <span className="shrink-0 text-xs text-dim tabular-nums">
+            <span className="shrink-0 text-xs text-muted tabular-nums">
               {rows.length}/{maxItems}
             </span>
           </div>
@@ -272,14 +272,14 @@ function MobileTotalCell({ total }: { total: number | null }) {
     <div className="flex w-[62px] shrink-0 flex-col items-end gap-1">
       <span
         className={cn(
-          "font-display text-[20px] leading-[1.1] font-semibold tabular-nums",
-          total === null ? "text-dim" : "text-main",
+          "font-mono text-[20px] leading-[1.1] tabular-nums",
+          total === null ? "text-muted" : "text-ink",
         )}
       >
         {total === null ? "—" : total.toFixed(1)}
       </span>
       {total !== null && (
-        <div className="h-[3px] w-full overflow-hidden rounded-sm bg-track">
+        <div className="h-[3px] w-full overflow-hidden rounded-sm bg-line">
           <div className="h-full rounded-sm bg-accent" style={{ width: `${Math.min(100, total)}%` }} />
         </div>
       )}
@@ -292,14 +292,14 @@ function TotalCell({ total }: { total: number | null }) {
     <div className="flex w-[84px] flex-col items-start gap-1 px-2">
       <span
         className={cn(
-          "font-display text-[20px] leading-[1.1] font-semibold tabular-nums",
-          total === null ? "text-dim" : "text-main",
+          "font-mono text-[20px] leading-[1.1] tabular-nums",
+          total === null ? "text-muted" : "text-ink",
         )}
       >
         {total === null ? "—" : total.toFixed(1)}
       </span>
       {total !== null && (
-        <div className="h-[3px] w-full overflow-hidden rounded-sm bg-track">
+        <div className="h-[3px] w-full overflow-hidden rounded-sm bg-line">
           <div className="h-full rounded-sm bg-accent" style={{ width: `${Math.min(100, total)}%` }} />
         </div>
       )}
@@ -307,7 +307,7 @@ function TotalCell({ total }: { total: number | null }) {
   );
 }
 
-const TILE = "flex h-[38px] items-center justify-center rounded-md text-sm font-semibold tabular-nums select-none";
+const TILE = "flex h-[38px] items-center justify-center rounded-[4px] font-mono text-sm tabular-nums select-none";
 
 function Cell({ cell, onRetry }: { cell: CellState | undefined; onRetry: () => void }) {
   const status = cell?.status ?? "idle";
@@ -315,7 +315,7 @@ function Cell({ cell, onRetry }: { cell: CellState | undefined; onRetry: () => v
   if (status === "loading" || status === "idle") {
     return (
       <div
-        className={cn(TILE, "animate-[pulseLoading_1.6s_ease-in-out_infinite_alternate] tracking-[2px] text-dim")}
+        className={cn(TILE, "animate-[pulseLoading_1.6s_ease-in-out_infinite_alternate] tracking-[2px] text-muted")}
         title="Scoring factor…"
       >
         ···
@@ -329,8 +329,8 @@ function Cell({ cell, onRetry }: { cell: CellState | undefined; onRetry: () => v
     if (cell?.code === "quota_exceeded") {
       return (
         <div
-          title={cell.error ?? "The demo's daily Jev budget is used up."}
-          className={cn(TILE, "w-full border border-hairline bg-soft text-xs text-muted")}
+          title={cell.error ?? "Today's free scoring budget is used up."}
+          className={cn(TILE, "w-full border border-line bg-page text-xs text-muted")}
         >
           Limit
         </div>
@@ -359,8 +359,8 @@ function Cell({ cell, onRetry }: { cell: CellState | undefined; onRetry: () => v
   );
 }
 
-/** 0 reads as a barely-there tint, 100 as the strongest one the paper carries. */
+/** Biviu's score fill (fillColor on biviu.com): a pale green at 0, a strong one at 100. */
 function heatmapTint(value: number): string {
-  const alpha = 0.05 + 0.35 * (Math.max(0, Math.min(100, value)) / 100);
-  return `rgba(15, 118, 110, ${alpha.toFixed(3)})`;
+  const alpha = 0.1 + 0.42 * (Math.max(0, Math.min(100, value)) / 100);
+  return `rgba(31, 107, 58, ${alpha.toFixed(3)})`;
 }

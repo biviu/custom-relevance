@@ -10,11 +10,11 @@ import { cn } from "@/lib/utils";
 const WEIGHT_LABELS = ["Negligible", "Minor", "Moderate", "Important", "Essential"] as const;
 
 const CARD =
-  "h-[112px] w-[min(82vw,280px)] shrink-0 rounded-[10px] box-border md:h-[88px] md:w-[240px]";
+  "h-[112px] w-[min(82vw,280px)] shrink-0 rounded-md box-border md:h-[88px] md:w-[240px]";
 
 /** Plain text at rest, an obviously-editable field once focused. */
 const TITLE_INPUT =
-  "-mx-2 -my-1 w-full rounded-md border border-transparent px-2 py-2 text-[14px] font-medium text-main placeholder:text-dim focus:border-accent focus:bg-white focus:shadow-[0_0_0_2px_var(--accent-ring)] md:py-1";
+  "-mx-2 -my-1 w-full rounded-[4px] border border-transparent px-2 py-2 text-[0.9375rem] font-medium text-ink placeholder:text-muted/80 focus:border-accent focus:bg-white focus:shadow-[0_0_0_3px_var(--accent-ring)] md:py-1";
 
 export function FactorStrip({
   factors,
@@ -38,23 +38,23 @@ export function FactorStrip({
   return (
     <section
       aria-label="Ranking factors"
-      className="overflow-x-auto border-b border-hairline bg-page px-4 py-4 sm:px-8 sm:py-5"
+      className="mx-auto w-full max-w-[1440px] overflow-x-auto px-6 py-5 sm:px-12 lg:px-20"
     >
       <div className="flex min-w-min items-stretch gap-3">
         {full ? (
           <div
             className={cn(
               CARD,
-              "flex flex-col items-center justify-center gap-[3px] border-2 border-dashed border-hairline px-3 text-center",
+              "flex flex-col items-center justify-center gap-[3px] border-2 border-dashed border-line px-3 text-center",
             )}
           >
             <span className="text-[13px] font-medium text-muted">
               Limit of {maxFactors} factors
             </span>
-            <span className="text-xs text-dim">Remove one to add another</span>
+            <span className="text-xs text-muted">Remove one to add another</span>
           </div>
         ) : adding ? (
-          <div className={cn(CARD, "flex flex-col justify-between border border-hairline bg-panel p-3.5")}>
+          <div className={cn(CARD, "flex flex-col justify-between border border-line bg-white p-3.5")}>
             <div className="flex h-[22px] items-start gap-2">
               <EditableCell
                 autoFocus
@@ -77,7 +77,7 @@ export function FactorStrip({
             onClick={() => setAdding(true)}
             className={cn(
               CARD,
-              "flex cursor-pointer flex-col items-center justify-center gap-[3px] border-2 border-dashed border-accent/50 bg-panel transition-colors hover:border-accent hover:bg-accent/5",
+              "flex cursor-pointer flex-col items-center justify-center gap-[3px] border-2 border-dashed border-accent/50 bg-white transition-colors hover:border-accent hover:bg-accent/5",
             )}
           >
             <span className="text-2xl leading-none font-normal text-accent">+</span>
@@ -108,7 +108,7 @@ function FactorCard({
     <div
       className={cn(
         CARD,
-        "group relative flex flex-col justify-between border border-hairline bg-panel p-3.5 transition-colors hover:border-[#d1d5db] hover:bg-soft",
+        "group relative flex flex-col justify-between border border-line bg-white p-3.5 transition-colors hover:border-ink/40",
       )}
     >
       <div className="flex h-[22px] items-start gap-2">
@@ -123,7 +123,7 @@ function FactorCard({
           type="button"
           onClick={() => onRemove(factor.id)}
           aria-label={`Remove ${factor.text}`}
-          className="-mt-1.5 -mr-1.5 flex size-8 shrink-0 items-center justify-center rounded-md text-dim transition-colors hover:bg-red-100 hover:text-red-500 md:invisible md:-mt-0.5 md:-mr-0.5 md:size-5 md:group-focus-within:visible md:group-hover:visible"
+          className="-mt-1.5 -mr-1.5 flex size-8 shrink-0 items-center justify-center rounded-[4px] text-muted transition-colors hover:bg-red-100 hover:text-red-500 md:invisible md:-mt-0.5 md:-mr-0.5 md:size-5 md:group-focus-within:visible md:group-hover:visible"
         >
           <X className="size-3.5" />
         </button>
@@ -154,7 +154,7 @@ function WeightTrack({ weight, onChange }: { weight: number; onChange: (weight: 
             <span
               className={cn(
                 "h-2 w-full rounded-[3px] transition-colors",
-                n <= weight ? "bg-accent" : "bg-hairline",
+                n <= weight ? "bg-accent" : "bg-line",
               )}
             />
           </button>

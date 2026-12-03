@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createUsageBudget, QuotaExceededError } from "./usage-budget";
+import { clientIp, createUsageBudget, QuotaExceededError } from "./usage-budget";
 
 /** $0.042 / 1M input tokens, so 1M tokens is worth about four cents. */
 const TOKENS_PER_CENT = 1_000_000 / 4.2;
@@ -27,7 +27,7 @@ describe("usage budget", () => {
     budget.record(Math.round(TOKENS_PER_CENT));
 
     expect(() => budget.reserve("1.1.1.1")).toThrow(QuotaExceededError);
-    expect(() => budget.reserve("2.2.2.2")).toThrow(/daily Jev budget/);
+    expect(() => budget.reserve("2.2.2.2")).toThrow(/free scoring budget/);
   });
 
   it("caps calls per IP without touching other IPs", () => {
@@ -98,7 +98,24 @@ describe("usage budget", () => {
     budget.reserve("1.1.1.1", "map");
     budget.record(Math.round(TOKENS_PER_CENT * 2));
 
-    expect(() => budget.reserve("2.2.2.2")).toThrow(/daily Jev budget/);
-    expect(() => budget.reserve("2.2.2.2", "map")).toThrow(/daily Jev budget/);
+    expect(() => budget.reserve("2.2.2.2")).toThrow(/free scoring budget/);
+    expect(() => budget.reserve("2.2.2.2", "map")).toThrow(/free scoring budget/);
+  });
+});
+
+describe("clientIp", () => {
+  const request = (headers: Record<string, string>) => new Request("http://localhost/maps/api/map/score", { headers });
+
+  it("prefers the address the biviu.com worker forwards", () => {
+    expect(clientIp(request({ "x-visitor-ip": "1.1.1.1", "x-forwarded-for": "2.2.2.2, 3.3.3.3" }))).toBe("1.1.1.1");
+  });
+
+  it("falls back to the first x-forwarded-for hop", () => {
+    expect(clientIp(request({ "x-forwarded-for": " 2.2.2.2 , 3.3.3.3" }))).toBe("2.2.2.2");
+  });
+
+  it("shares one bucket when neither header is set", () => {
+    expect(clientIp(request({}))).toBe("unknown");
+    expect(clientIp(request({ "x-visitor-ip": " " }))).toBe("unknown");
   });
 });

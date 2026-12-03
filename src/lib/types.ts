@@ -108,6 +108,8 @@ export interface MapScoreRequestBody {
 
 export interface MapScoreResponseBody {
   scores: CountryScore[];
+  /** True when the map came from the store (someone scored this factor before). */
+  cached?: boolean;
 }
 
 export type MapScoreErrorBody = Omit<ScoreErrorBody, "itemName">;

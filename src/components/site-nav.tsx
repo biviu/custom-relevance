@@ -2,38 +2,27 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
 
 const TABS = [
-  { href: "/", label: "Ranking" },
-  { href: "/map", label: "Map" },
+  { href: "/", label: "World map", short: "Map" },
+  { href: "/ranking", label: "Ranking", short: "Ranking" },
 ] as const;
 
-function isActive(pathname: string, href: string): boolean {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-}
+// biviu.com's nav link: an underline grows in on hover and focus, and stays under the current page.
+const linkClass =
+  "relative inline-flex h-9 items-center rounded px-2.5 text-[15px] font-medium no-underline outline-offset-4 before:absolute before:inset-x-2.5 before:-bottom-0.5 before:h-0.5 before:origin-right before:scale-x-0 before:rounded before:bg-current before:transition-transform before:duration-150 hover:before:scale-x-100 focus-visible:before:scale-x-100 aria-[current=page]:before:scale-x-100 sm:px-3 sm:before:inset-x-3";
 
 export function SiteNav() {
   const pathname = usePathname();
 
   return (
-    <nav
-      aria-label="Pages"
-      className="inline-flex h-10 shrink-0 items-center gap-0.5 rounded-lg border border-hairline bg-panel p-[3px] sm:h-[34px]"
-    >
+    <nav aria-label="Tools" className="flex min-w-0 items-center">
       {TABS.map((tab) => {
-        const active = isActive(pathname, tab.href);
+        const active = tab.href === "/" ? pathname === "/" : pathname.startsWith(tab.href);
         return (
-          <Link
-            key={tab.href}
-            href={tab.href}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "inline-flex h-full items-center rounded-md px-3 text-[13.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-2.5",
-              active ? "bg-accent/8 font-semibold text-accent" : "text-muted hover:bg-soft hover:text-main",
-            )}
-          >
-            {tab.label}
+          <Link key={tab.href} href={tab.href} aria-current={active ? "page" : undefined} className={linkClass}>
+            <span className="sm:hidden">{tab.short}</span>
+            <span className="hidden sm:inline">{tab.label}</span>
           </Link>
         );
       })}

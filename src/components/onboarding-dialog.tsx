@@ -121,12 +121,12 @@ export function OnboardingDialog() {
             transition={
               reduceMotion ? immediateTransition : { duration: 0.22, ease: "easeOut" }
             }
-            className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-[560px] flex-col overflow-hidden rounded-2xl border border-hairline bg-white shadow-[0_24px_80px_rgba(28,25,23,0.24)] outline-none sm:max-h-[calc(100dvh-3rem)]"
+            className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-[560px] flex-col overflow-hidden rounded-md border border-line bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_30px_80px_-30px_rgba(0,0,0,0.45)] outline-none sm:max-h-[calc(100dvh-3rem)]"
           >
-            <header className="flex shrink-0 items-center justify-between gap-4 border-b border-hairline px-5 py-4 sm:px-7 sm:py-5">
+            <header className="flex shrink-0 items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-7 sm:py-5">
               <h2
                 id="onboarding-dialog-title"
-                className="font-display text-[20px] font-semibold tracking-[-0.01em] text-main"
+                className="text-[1.375rem] leading-tight font-normal tracking-[-0.012em] text-ink"
               >
                 How it works
               </h2>
@@ -135,7 +135,7 @@ export function OnboardingDialog() {
                 type="button"
                 onClick={dismissOnboarding}
                 aria-label="Close how it works"
-                className="flex size-10 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-soft hover:text-main focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:size-8"
+                className="flex size-10 shrink-0 items-center justify-center rounded-[4px] text-muted transition-colors hover:bg-ink/[0.04] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:size-8"
               >
                 <X className="size-4" aria-hidden />
               </button>
@@ -167,8 +167,8 @@ function IntroSection() {
   return (
     <section className="flex min-w-0 flex-col items-start gap-4 pb-6 md:col-span-2 md:flex-row md:items-center md:gap-6 md:pb-7">
       <RankingIllustration />
-      <p className="max-w-[600px] font-display text-[19px] leading-[1.3] font-semibold tracking-[-0.01em] text-main">
-        Custom Relevance lets you rank search results using criteria that matter to you.
+      <p className="max-w-[600px] text-[1.25rem] leading-[1.3] font-normal tracking-[-0.012em] text-ink">
+        Rank any list on the factors that matter to you.
       </p>
     </section>
   );
@@ -176,11 +176,11 @@ function IntroSection() {
 
 function FactorSection() {
   return (
-    <section className="flex min-w-0 items-center gap-4 border-t border-[#d7e7e2] py-6 md:flex-col md:items-center md:pr-7 md:pt-7 md:pb-0 md:text-center lg:pr-9">
+    <section className="flex min-w-0 items-center gap-4 border-t border-line py-6 md:flex-col md:items-center md:pr-7 md:pt-7 md:pb-0 md:text-center lg:pr-9">
       <FactorIllustration />
       <div className="min-w-0">
-        <h3 className="font-display text-[16px] font-semibold text-main">Add a factor</h3>
-        <p className="mt-1 max-w-[230px] text-[13px] leading-[1.45] text-muted">
+        <h3 className="text-base font-medium text-ink">Add a factor</h3>
+        <p className="mt-1 max-w-[230px] text-[0.875rem] leading-[1.45] text-muted">
           Choose a factor that matters to you and rate its importance.
         </p>
       </div>
@@ -190,11 +190,11 @@ function FactorSection() {
 
 function OptionSection() {
   return (
-    <section className="flex min-w-0 items-center gap-4 border-t border-[#d7e7e2] pt-6 md:flex-col md:items-center md:border-l md:pl-7 md:pt-7 md:text-center lg:pl-9">
+    <section className="flex min-w-0 items-center gap-4 border-t border-line pt-6 md:flex-col md:items-center md:border-l md:pl-7 md:pt-7 md:text-center lg:pl-9">
       <OptionIllustration />
       <div className="min-w-0">
-        <h3 className="font-display text-[16px] font-semibold text-main">Add an option</h3>
-        <p className="mt-1 max-w-[230px] text-[13px] leading-[1.45] text-muted">
+        <h3 className="text-base font-medium text-ink">Add an option</h3>
+        <p className="mt-1 max-w-[230px] text-[0.875rem] leading-[1.45] text-muted">
           Add something to compare and watch the ranking update.
         </p>
       </div>
@@ -206,7 +206,7 @@ function RankingIllustration() {
   return (
     <div
       aria-hidden="true"
-      className="flex h-[76px] w-[112px] shrink-0 flex-col justify-center gap-2 rounded-[10px] border border-[#cfe1dc] bg-white p-3 shadow-[0_4px_14px_rgba(15,118,110,0.07)]"
+      className="flex h-[76px] w-[112px] shrink-0 flex-col justify-center gap-2 rounded-md border border-line bg-white p-3"
     >
       {["w-full", "w-4/5", "w-3/5"].map((width, index) => (
         <div key={width} className="flex items-center gap-2">
@@ -225,17 +225,17 @@ function FactorIllustration() {
   return (
     <div
       aria-hidden="true"
-      className="flex h-[76px] w-[112px] shrink-0 flex-col justify-between rounded-[10px] border-2 border-dashed border-accent/45 bg-white p-3"
+      className="flex h-[76px] w-[112px] shrink-0 flex-col justify-between rounded-md border-2 border-dashed border-accent/45 bg-white p-3"
     >
       <div className="flex items-center gap-2">
         <span className="text-[17px] leading-none text-accent">+</span>
-        <span className="h-2 w-12 rounded-full bg-[#d7e7e2]" />
+        <span className="h-2 w-12 rounded-full bg-accent/15" />
       </div>
       <div className="flex gap-1">
         {[1, 2, 3, 4, 5].map((bar) => (
           <span
             key={bar}
-            className={`h-2 flex-1 rounded-[2px] ${bar <= 3 ? "bg-accent" : "bg-hairline"}`}
+            className={`h-2 flex-1 rounded-[2px] ${bar <= 3 ? "bg-accent" : "bg-line"}`}
           />
         ))}
       </div>
@@ -247,16 +247,16 @@ function OptionIllustration() {
   return (
     <div
       aria-hidden="true"
-      className="h-[76px] w-[112px] shrink-0 overflow-hidden rounded-[10px] border border-[#cfe1dc] bg-white p-2.5"
+      className="h-[76px] w-[112px] shrink-0 overflow-hidden rounded-md border border-line bg-white p-2.5"
     >
-      <div className="flex h-6 items-center gap-2 border-b border-hairline">
+      <div className="flex h-6 items-center gap-2 border-b border-line">
         <span className="w-2 text-[8px] font-semibold text-accent">1</span>
-        <span className="h-1.5 w-11 rounded-full bg-[#b8d7cf]" />
+        <span className="h-1.5 w-11 rounded-full bg-accent/30" />
         <span className="ml-auto h-3 w-3 rounded-[3px] bg-accent/20" />
       </div>
       <div className="mt-2 flex h-6 items-center gap-2 rounded-[5px] border border-dashed border-accent/45 px-1.5">
         <span className="text-[13px] leading-none text-accent">+</span>
-        <span className="h-1.5 w-12 rounded-full bg-[#d7e7e2]" />
+        <span className="h-1.5 w-12 rounded-full bg-accent/15" />
       </div>
     </div>
   );
@@ -266,7 +266,7 @@ function MapIntroSection() {
   return (
     <section className="flex min-w-0 flex-col items-start gap-4 pb-6 md:col-span-2 md:flex-row md:items-center md:gap-6 md:pb-7">
       <MapIllustration />
-      <p className="max-w-[600px] font-display text-[19px] leading-[1.3] font-semibold tracking-[-0.01em] text-main">
+      <p className="max-w-[600px] text-[1.25rem] leading-[1.3] font-normal tracking-[-0.012em] text-ink">
         The map scores every country in the world on any factor you type.
       </p>
     </section>
@@ -275,12 +275,12 @@ function MapIntroSection() {
 
 function MapFactorSection() {
   return (
-    <section className="flex min-w-0 items-center gap-4 border-t border-[#d7e7e2] py-6 md:flex-col md:items-center md:pr-7 md:pt-7 md:pb-0 md:text-center lg:pr-9">
+    <section className="flex min-w-0 items-center gap-4 border-t border-line py-6 md:flex-col md:items-center md:pr-7 md:pt-7 md:pb-0 md:text-center lg:pr-9">
       <MapFactorIllustration />
       <div className="min-w-0">
-        <h3 className="font-display text-[16px] font-semibold text-main">Type a factor</h3>
-        <p className="mt-1 max-w-[230px] text-[13px] leading-[1.45] text-muted">
-          Anything from street food to internet speed. Jev scores all countries in one go.
+        <h3 className="text-base font-medium text-ink">Type a factor</h3>
+        <p className="mt-1 max-w-[230px] text-[0.875rem] leading-[1.45] text-muted">
+          Anything from street food to internet speed. Biviu scores every country in one go.
         </p>
       </div>
     </section>
@@ -289,12 +289,12 @@ function MapFactorSection() {
 
 function MapReadSection() {
   return (
-    <section className="flex min-w-0 items-center gap-4 border-t border-[#d7e7e2] pt-6 md:flex-col md:items-center md:border-l md:pl-7 md:pt-7 md:text-center lg:pl-9">
+    <section className="flex min-w-0 items-center gap-4 border-t border-line pt-6 md:flex-col md:items-center md:border-l md:pl-7 md:pt-7 md:text-center lg:pl-9">
       <LegendIllustration />
       <div className="min-w-0">
-        <h3 className="font-display text-[16px] font-semibold text-main">Read the map</h3>
-        <p className="mt-1 max-w-[230px] text-[13px] leading-[1.45] text-muted">
-          Red is lowest, green is highest. Hover or tap a country for its score.
+        <h3 className="text-base font-medium text-ink">Read the map</h3>
+        <p className="mt-1 max-w-[230px] text-[0.875rem] leading-[1.45] text-muted">
+          Red is lowest, green is highest. Tap a country for its score, then share the map.
         </p>
       </div>
     </section>
@@ -306,7 +306,7 @@ function MapIllustration() {
   return (
     <div
       aria-hidden="true"
-      className="grid h-[76px] w-[112px] shrink-0 grid-cols-6 content-center gap-1 rounded-[10px] border border-[#cfe1dc] bg-white p-3 shadow-[0_4px_14px_rgba(15,118,110,0.07)]"
+      className="grid h-[76px] w-[112px] shrink-0 grid-cols-6 content-center gap-1 rounded-md border border-line bg-white p-3"
     >
       {[3, 5, 1, 4, 2, 0, 4, 0, 5, 2, 3, 1, 1, 4, 2, 5, 0, 3].map((shade, index) => (
         <span key={index} className="h-3 rounded-[2px]" style={{ backgroundColor: cells[shade] }} />
@@ -319,15 +319,15 @@ function MapFactorIllustration() {
   return (
     <div
       aria-hidden="true"
-      className="flex h-[76px] w-[112px] shrink-0 flex-col justify-center gap-2 rounded-[10px] border border-[#cfe1dc] bg-white p-3"
+      className="flex h-[76px] w-[112px] shrink-0 flex-col justify-center gap-2 rounded-md border border-line bg-white p-3"
     >
       <div className="flex h-6 items-center rounded-[5px] border border-accent/60 px-1.5 shadow-[0_0_0_2px_var(--accent-ring)]">
-        <span className="h-1.5 w-12 rounded-full bg-[#b8d7cf]" />
+        <span className="h-1.5 w-12 rounded-full bg-accent/30" />
         <span className="ml-0.5 h-3 w-px bg-accent" />
       </div>
       <div className="flex gap-1">
-        <span className="h-2.5 w-8 rounded-full border border-hairline" />
-        <span className="h-2.5 w-10 rounded-full border border-hairline" />
+        <span className="h-2.5 w-8 rounded-full border border-line" />
+        <span className="h-2.5 w-10 rounded-full border border-line" />
       </div>
     </div>
   );
@@ -337,15 +337,15 @@ function LegendIllustration() {
   return (
     <div
       aria-hidden="true"
-      className="flex h-[76px] w-[112px] shrink-0 flex-col justify-center gap-1.5 rounded-[10px] border border-[#cfe1dc] bg-white p-3"
+      className="flex h-[76px] w-[112px] shrink-0 flex-col justify-center gap-1.5 rounded-md border border-line bg-white p-3"
     >
       <span
         className="h-2 w-full rounded-full"
         style={{ background: "linear-gradient(to right, #d73027, #fee08b, #1a9850)" }}
       />
       <div className="flex justify-between">
-        <span className="h-1.5 w-6 rounded-full bg-[#e6e1d8]" />
-        <span className="h-1.5 w-6 rounded-full bg-[#e6e1d8]" />
+        <span className="h-1.5 w-6 rounded-full bg-line" />
+        <span className="h-1.5 w-6 rounded-full bg-line" />
       </div>
     </div>
   );

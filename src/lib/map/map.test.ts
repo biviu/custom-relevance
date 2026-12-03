@@ -1,6 +1,6 @@
 import { interpolateRdYlGn } from "d3-scale-chromatic";
 import { describe, expect, it } from "vitest";
-import { MAP_CACHE_LIMIT, parseMapCache, readCachedScores, withCachedScores } from "./cache";
+import { decodeScores, encodeMap, mapKey, parseStoredMap } from "./cache";
 import { NO_DATA_COLOR, relativeColorScale } from "./color";
 import { COUNTRIES, toKey } from "./countries";
 import { LEVELS, buildQuestions, buildState, parseAnswers, toPercentScore } from "./questions";
@@ -85,32 +85,26 @@ describe("relativeColorScale", () => {
   });
 });
 
-describe("map cache", () => {
+describe("stored map format", () => {
   const scores = parseAnswers(countries, { a: answer(3.6, 0.8), b: answer(0.2, 0.5) });
 
-  it("round-trips scores under a normalized factor key", () => {
-    const cache = withCachedScores({}, "Street Food", scores, 1);
-    const restored = parseMapCache(JSON.stringify(cache));
-    expect(readCachedScores(restored, "  street food ", countries)).toEqual(scores);
-    expect(readCachedScores(restored, "coffee", countries)).toBeNull();
+  it("round-trips scores through JSON", () => {
+    const map = encodeMap("Street Food", scores, 1);
+    const restored = parseStoredMap(JSON.parse(JSON.stringify(map)));
+    expect(restored).not.toBeNull();
+    expect(decodeScores(restored!, countries)).toEqual(scores);
   });
 
-  it("keeps only the most recent entries", () => {
-    let cache = {};
-    for (let i = 0; i < MAP_CACHE_LIMIT + 5; i++) {
-      cache = withCachedScores(cache, `factor ${i}`, scores, i);
-    }
-    expect(Object.keys(cache)).toHaveLength(MAP_CACHE_LIMIT);
-    expect(readCachedScores(cache, "factor 0", countries)).toBeNull();
-    expect(readCachedScores(cache, `factor ${MAP_CACHE_LIMIT + 4}`, countries)).not.toBeNull();
+  it("normalizes factor keys", () => {
+    expect(mapKey("  Street   Food ")).toBe("street food");
+    expect(mapKey("STREET FOOD")).toBe(mapKey("street food"));
   });
 
-  it("ignores corrupt storage and unknown countries", () => {
-    expect(parseMapCache("not json")).toEqual({});
-    expect(parseMapCache("[1,2]")).toEqual({});
-    const cache = parseMapCache(
-      JSON.stringify({ x: { factor: "x", savedAt: 1, scores: [["zz", 1, 1], ["a", "bad", 1]] } }),
-    );
-    expect(readCachedScores(cache, "x", countries)).toBeNull();
+  it("rejects corrupt or outdated maps and skips unknown countries", () => {
+    expect(parseStoredMap(null)).toBeNull();
+    expect(parseStoredMap([1, 2])).toBeNull();
+    expect(parseStoredMap({ ...encodeMap("x", scores, 1), version: 0 })).toBeNull();
+    const map = parseStoredMap({ version: 1, factor: "x", savedAt: 1, scores: [["zz", 1, 1], ["a", "bad", 1]] });
+    expect(decodeScores(map!, countries)).toBeNull();
   });
 });

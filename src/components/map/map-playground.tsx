@@ -1,28 +1,32 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { MapFactorBar } from "@/components/map/map-factor-bar";
 import { MapLegend } from "@/components/map/map-legend";
 import { RankedList, type RankedCountry } from "@/components/map/ranked-list";
+import { ShareBar } from "@/components/map/share-bar";
 import { WorldMap } from "@/components/map/world-map";
+import { TrackedLink } from "@/components/tracked-link";
+import { Container, sheet, textLink } from "@/components/ui";
 import { useMapScore } from "@/hooks/use-map-score";
-import { clampText, MAX_FACTOR_TEXT_LENGTH } from "@/lib/limits";
 import { relativeColorScale } from "@/lib/map/color";
 import { COUNTRIES } from "@/lib/map/countries";
+import type { CountryScore } from "@/lib/map/questions";
+import { APP_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/** Reads the factor from `?factor=`, which is what makes a map shareable. */
-export function MapPlaygroundFromUrl() {
-  const searchParams = useSearchParams();
-  const factor = clampText(searchParams.get("factor") ?? "", MAX_FACTOR_TEXT_LENGTH);
-  return <MapPlayground factor={factor} />;
-}
-
-export function MapPlayground({ factor }: { factor: string }) {
+export function MapPlayground({
+  factor,
+  initialScores,
+}: {
+  /** From `?factor=`, which is what makes a map shareable. */
+  factor: string;
+  /** The stored map for this factor, when the server has one. */
+  initialScores: CountryScore[] | null;
+}) {
   const router = useRouter();
-  const pathname = usePathname();
-  const { status, scores, error, code, retry } = useMapScore(factor);
+  const { status, scores, error, code, retry } = useMapScore(factor, initialScores);
   const [highlightKey, setHighlightKey] = useState<string | null>(null);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const loading = status === "loading";
@@ -45,99 +49,103 @@ export function MapPlayground({ factor }: { factor: string }) {
       if (status === "error") retry();
       return;
     }
-    router.push(`${pathname}?factor=${encodeURIComponent(next)}`, { scroll: false });
+    router.push(`/?${new URLSearchParams({ factor: next })}`, { scroll: false });
   }
 
   const hasScores = top.length > 0;
+  const ready = status === "ready" && hasScores;
 
   return (
-    <>
-      {/* Keyed by factor so back/forward navigation refills the input. */}
-      <MapFactorBar key={factor} factor={factor} loading={loading} onSubmit={submit} />
+    <main id="main-content">
+      <Container className="flex flex-col pt-8 pb-[max(4rem,env(safe-area-inset-bottom))] sm:pt-12">
+        <h1 className="max-w-[900px] text-[2rem] leading-[1.08] font-normal tracking-[-0.035em] text-balance sm:text-[2.75rem]">
+          {factor ? <>Every country, scored on &ldquo;{factor}&rdquo;</> : "Every country, scored on anything"}
+        </h1>
+        <p className="mt-3 max-w-[640px] text-base text-muted">
+          Type a factor and Biviu scores all {COUNTRIES.length} countries, from red (lowest) to green (highest).
+          Free, no sign-up.
+        </p>
 
-      <main className="bg-page px-4 pt-5 pb-[max(4rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-6">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-4">
-          <section className="overflow-hidden rounded-[10px] border border-hairline bg-panel">
-            <header className="flex min-h-[52px] flex-col gap-2.5 border-b border-hairline px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
-              <h1 className="min-w-0 font-display text-[16px] leading-tight font-semibold text-main">
-                {factor ? (
-                  <>
-                    Countries by <span className="text-accent">&ldquo;{factor}&rdquo;</span>
-                  </>
-                ) : (
-                  <>
-                    World map{" "}
-                    <span className="font-sans text-[13.5px] font-normal text-muted">
-                      Pick a factor and Jev scores every country on it.
-                    </span>
-                  </>
-                )}
-              </h1>
-              {hasScores && (
-                <MapLegend lowest={bottom[0].name} highest={top[0].name} />
-              )}
-            </header>
+        {/* Keyed by factor so back/forward navigation refills the input. */}
+        <MapFactorBar key={factor} factor={factor} loading={loading} onSubmit={submit} />
 
-            {status === "error" && (
-              <div
-                role="alert"
-                className={cn(
-                  "flex items-center justify-between gap-3 border-b px-4 py-2.5 text-[13px] sm:px-5",
-                  code === "quota_exceeded"
-                    ? "border-hairline bg-soft text-muted"
-                    : "border-[#fee2e2] bg-[#fef2f2] text-[#b91c1c]",
-                )}
-              >
-                <span>{error}</span>
-                {code !== "quota_exceeded" && (
-                  <button
-                    type="button"
-                    onClick={retry}
-                    className="shrink-0 cursor-pointer rounded-md border border-[#fca5a5] bg-white px-2.5 py-1 text-xs font-semibold transition-colors hover:bg-[#fee2e2]"
-                  >
-                    Retry
-                  </button>
-                )}
-              </div>
-            )}
-
-            <WorldMap
-              scores={byKey}
-              colorFor={colorFor}
-              loading={loading}
-              countryCount={COUNTRIES.length}
-              highlightKey={highlightKey}
-              selectedKey={selectedKey}
-              onSelect={setSelectedKey}
-            />
-          </section>
-
+        <section
+          aria-label="World map"
+          className={cn(sheet, "mt-6 overflow-hidden shadow-[0_20px_50px_-28px_rgba(18,52,30,0.4)]")}
+        >
           {hasScores && (
-            <div className={cn("grid gap-4 transition-opacity md:grid-cols-2", loading && "opacity-50")}>
-              <RankedList
-                title="Top 10"
-                items={top}
-                colorFor={colorFor}
-                selectedKey={selectedKey}
-                onHighlight={setHighlightKey}
-                onSelect={setSelectedKey}
-              />
-              <RankedList
-                title="Bottom 10"
-                items={bottom}
-                colorFor={colorFor}
-                selectedKey={selectedKey}
-                onHighlight={setHighlightKey}
-                onSelect={setSelectedKey}
-              />
+            <header className="flex flex-col gap-3 border-b border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
+              <MapLegend lowest={bottom[0].name} highest={top[0].name} />
+              {ready && <ShareBar factor={factor} top={top.slice(0, 3).map((c) => c.name)} />}
+            </header>
+          )}
+
+          {status === "error" && (
+            <div
+              role="alert"
+              className={cn(
+                "flex items-center justify-between gap-3 border-b px-4 py-2.5 text-[0.875rem] sm:px-5",
+                code === "quota_exceeded"
+                  ? "border-line bg-page text-muted"
+                  : "border-[#fee2e2] bg-[#fef2f2] text-[#b91c1c]",
+              )}
+            >
+              <span>{error}</span>
+              {code !== "quota_exceeded" && (
+                <button
+                  type="button"
+                  onClick={retry}
+                  className="shrink-0 cursor-pointer rounded-[4px] border border-[#fca5a5] bg-white px-2.5 py-1 text-xs font-medium transition-colors hover:bg-[#fee2e2]"
+                >
+                  Retry
+                </button>
+              )}
             </div>
           )}
 
-          <p className="text-center text-xs text-dim">
-            Colors are relative: red is the lowest-scoring country, green the highest.
-          </p>
-        </div>
-      </main>
-    </>
+          <WorldMap
+            scores={byKey}
+            colorFor={colorFor}
+            loading={loading}
+            countryCount={COUNTRIES.length}
+            highlightKey={highlightKey}
+            selectedKey={selectedKey}
+            onSelect={setSelectedKey}
+          />
+        </section>
+
+        {hasScores && (
+          <div className={cn("mt-4 grid gap-4 transition-opacity md:grid-cols-2", loading && "opacity-50")}>
+            <RankedList
+              title="Highest 10"
+              items={top}
+              colorFor={colorFor}
+              selectedKey={selectedKey}
+              onHighlight={setHighlightKey}
+              onSelect={setSelectedKey}
+            />
+            <RankedList
+              title="Lowest 10"
+              items={bottom}
+              colorFor={colorFor}
+              selectedKey={selectedKey}
+              onHighlight={setHighlightKey}
+              onSelect={setSelectedKey}
+            />
+          </div>
+        )}
+
+        <p className="mt-6 text-[0.8125rem] leading-[1.4] text-muted">
+          Colors are relative: red is the lowest-scoring country, green the highest. Scores are AI estimates, not
+          official statistics.
+        </p>
+        <p className="mt-2 text-[0.9375rem]">
+          Need a list scored on your own criteria? Biviu builds it, and every cell links to its source.{" "}
+          <TrackedLink href={APP_URL} event="cta_clicked" properties={{ place: "map" }} className={textLink}>
+            Try Biviu for free
+          </TrackedLink>
+        </p>
+      </Container>
+    </main>
   );
 }

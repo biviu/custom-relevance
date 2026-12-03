@@ -1,11 +1,30 @@
-<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="512" height="512" rx="108" ry="108" fill="#0B1528" />
-  <g transform="translate(106,106) scale(10)">
-    <path d="M0 2.5C0 1.11929 1.11929 0 2.5 0H5.5C6.88071 0 8 1.11929 8 2.5V5.5C8 6.88071 6.88071 8 5.5 8H2.5C1.11929 8 0 6.88071 0 5.5V2.5Z" fill="#0088FF" />
-    <path d="M11 2.5C11 1.11929 12.1193 0 13.5 0H16.5C17.8807 0 19 1.11929 19 2.5V5.5C19 6.88071 17.8807 8 16.5 8H13.5C12.1193 8 11 6.88071 11 5.5V2.5Z" fill="#55AAFF" />
-    <path d="M22 2.5C22 1.11929 23.1193 0 24.5 0H27.5C28.8807 0 30 1.11929 30 2.5V5.5C30 6.88071 28.8807 8 27.5 8H24.5C23.1193 8 22 6.88071 22 5.5V2.5Z" fill="#B3DDFF" />
-    <path d="M0 13.5C0 12.1193 1.11929 11 2.5 11H5.5C6.88071 11 8 12.1193 8 13.5V16.5C8 17.8807 6.88071 19 5.5 19H2.5C1.11929 19 0 17.8807 0 16.5V13.5Z" fill="#55AAFF" />
-    <path d="M11 13.5C11 12.1193 12.1193 11 13.5 11H16.5C17.8807 11 19 12.1193 19 13.5V16.5C19 17.8807 17.8807 19 16.5 19H13.5C12.1193 19 11 17.8807 11 16.5V13.5Z" fill="#B3DDFF" />
-    <path d="M0 24.5C0 23.1193 1.11929 22 2.5 22H5.5C6.88071 22 8 23.1193 8 24.5V27.5C8 28.8807 6.88071 30 5.5 30H2.5C1.11929 30 0 28.8807 0 27.5V24.5Z" fill="#B3DDFF" />
+<svg xmlns="http://www.w3.org/2000/svg" width="732" height="732" viewBox="143.575 119.64 731.85 731.85">
+  <defs>
+    <clipPath id="rounded-top-clip">
+      <path d="M181 444 491 278Q512 267 532 278L843 454Q864 466 843 479L529 645Q506 658 484 645L181 472Q157 458 181 444Z"/>
+    </clipPath>
+  </defs>
+  <g id="isometric-nine-tile-board" stroke-linejoin="round">
+    <g id="raised-board-sides">
+      <path id="left-facing-side" d="M165 456Q165 449 180 444L507 630 507 710Q493 711 481 704L179 528Q165 521 165 508Z" fill="#065F46"/>
+      <path id="right-facing-side" d="M507 630 843 454Q857 459 858 470L858 510Q858 521 846 528L529 704Q519 710 507 710Z" fill="#065F46"/>
+      <path id="front-corner-highlight" d="M502 650Q505 651 509 651L509 709 503 709Z" fill="#059669" opacity="0.48"/>
+      <path id="right-upper-edge-shading" d="M528 645 851 474 851 483 529 655Q518 661 509 661L509 651Q519 650 528 645Z" fill="#065F46" opacity="0.19"/>
+    </g>
+    <g id="tiled-top">
+      <path id="white-top-surface" d="M181 444 491 278Q512 267 532 278L843 454Q864 466 843 479L529 645Q506 658 484 645L181 472Q157 458 181 444Z" fill="#FFFFFF"/>
+      <g id="top-tiles-and-seams" clip-path="url(#rounded-top-clip)">
+        <path id="three-green-tiles" d="M161 452 510 261 624 330 265 519 161 461Z" fill="#059669"/>
+        <g id="green-grid-lines" fill="none" stroke="#006e51" stroke-width="7">
+          <path id="first-descending-divider" d="M287 389 631 592" stroke="#047857"/>
+          <path id="second-descending-divider" d="M396 330 749 530" stroke="#047857"/>
+          <path id="green-white-divider" d="M264 519 624 330" stroke="#047857"/>
+          <path id="white-row-divider" d="M375 583 732 392" stroke="#047857"/>
+        </g>
+      </g>
+      <path id="continuous-top-rim" d="M181 444 491 278Q512 267 532 278L843 454Q864 466 843 479L529 645Q506 658 484 645L181 472Q157 458 181 444Z" fill="none" stroke="#047857" stroke-width="7"/>
+      <path id="left-rounded-rim-highlight" d="M181 446Q163 458 183 470L264 517" fill="none" stroke="#059669" stroke-width="3" opacity="0.55" stroke-linecap="round"/>
+      <path id="front-rim-highlight" d="M379 586 485 647Q506 659 529 647L630 593" fill="none" stroke="#059669" stroke-width="2.5" opacity="0.6"/>
+    </g>
   </g>
 </svg>

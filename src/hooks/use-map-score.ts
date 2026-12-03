@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { loadMapCache, readCachedScores, saveMapCache, withCachedScores } from "@/lib/map/cache";
-import { COUNTRIES } from "@/lib/map/countries";
+import posthog from "posthog-js";
 import type { CountryScore } from "@/lib/map/questions";
+import { apiPath } from "@/lib/site";
 import type { MapScoreErrorBody, MapScoreResponseBody, ScoreErrorCode } from "@/lib/types";
 
 export type MapStatus = "idle" | "loading" | "ready" | "error";
@@ -18,12 +18,15 @@ interface MapScoreState {
 }
 
 /**
- * Scores every country on `factor`: from the browser cache when this factor
- * was scored before, otherwise with one live request. Changing the factor (or
- * unmounting) aborts a request still in flight.
+ * Scores every country on `factor`. The page passes `initialScores` when the
+ * map is already stored on the server (a shared link, a popular factor);
+ * otherwise one request scores it, and the server stores it for everyone.
+ * Changing the factor (or unmounting) stops waiting for a request in flight.
  */
-export function useMapScore(factor: string) {
-  const [state, setState] = useState<MapScoreState>({ factor: "", status: "idle", scores: null });
+export function useMapScore(factor: string, initialScores: CountryScore[] | null) {
+  const [state, setState] = useState<MapScoreState>(() =>
+    initialScores ? { factor, status: "ready", scores: initialScores } : { factor: "", status: "idle", scores: null },
+  );
   const [attempt, setAttempt] = useState(0);
 
   /* eslint-disable react-hooks/set-state-in-effect */
@@ -32,10 +35,8 @@ export function useMapScore(factor: string) {
       setState({ factor: "", status: "idle", scores: null });
       return;
     }
-
-    const cached = readCachedScores(loadMapCache(), factor, COUNTRIES);
-    if (cached) {
-      setState({ factor, status: "ready", scores: cached });
+    if (initialScores) {
+      setState({ factor, status: "ready", scores: initialScores });
       return;
     }
 
@@ -45,7 +46,7 @@ export function useMapScore(factor: string) {
 
     (async () => {
       try {
-        const res = await fetch("/api/map/score", {
+        const res = await fetch(apiPath("/api/map/score"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ factor }),
@@ -63,12 +64,12 @@ export function useMapScore(factor: string) {
           });
           return;
         }
-        const { scores } = json as MapScoreResponseBody;
+        const { scores, cached } = json as MapScoreResponseBody;
         if (!Array.isArray(scores) || scores.length === 0) {
-          setState({ factor, status: "error", scores: null, error: "Jev returned no scores.", code: "unknown" });
+          setState({ factor, status: "error", scores: null, error: "No scores came back. Try again.", code: "unknown" });
           return;
         }
-        saveMapCache(withCachedScores(loadMapCache(), factor, scores, Date.now()));
+        posthog.capture("map_scored", { cached: Boolean(cached) });
         setState({ factor, status: "ready", scores });
       } catch {
         if (controller.signal.aborted) return;
@@ -77,7 +78,7 @@ export function useMapScore(factor: string) {
     })();
 
     return () => controller.abort();
-  }, [factor, attempt]);
+  }, [factor, initialScores, attempt]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
